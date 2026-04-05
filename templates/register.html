@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+
+{% block title %}Register - Campus Recovery Network{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0"><i class="fas fa-user-plus"></i> Create Account</h4>
+                </div>
+                <div class="card-body">
+                    <form method="POST" action="{{ url_for('register') }}" id="registerForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="username" class="form-label">Username</label>
+                                <input type="text" class="form-control" id="username" name="username" 
+                                       placeholder="Choose a username" required 
+                                       pattern="[a-zA-Z0-9_]{3,20}" 
+                                       title="Username must be 3-20 characters and can only contain letters, numbers, and underscores">
+                                <div class="form-text">3-20 characters, letters, numbers, and underscores only</div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="email" class="form-label">Email Address</label>
+                                <input type="email" class="form-control" id="email" name="email" 
+                                       placeholder="Enter your email" required>
+                                <div class="form-text">We'll never share your email with anyone else</div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="password" class="form-label">Password</label>
+                                <div class="input-group">
+                                    <input type="password" class="form-control" id="password" 
+                                           name="password" placeholder="Create a password" required
+                                           pattern=".{6,}" title="At least 6 characters"
+                                           onkeyup="checkPasswordStrength()">
+                                    <button class="btn btn-outline-secondary" type="button" 
+                                            onclick="togglePassword('password')">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                                <div class="form-text" id="passwordStrength">Minimum 6 characters</div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="confirm_password" class="form-label">Confirm Password</label>
+                                <div class="input-group">
+                                    <input type="password" class="form-control" id="confirm_password" 
+                                           name="confirm_password" placeholder="Confirm password" required
+                                           onkeyup="checkPasswordMatch()">
+                                    <button class="btn btn-outline-secondary" type="button" 
+                                            onclick="togglePassword('confirm_password')">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                                <div class="form-text" id="passwordMatch"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="terms" required>
+                                <label class="form-check-label" for="terms">
+                                    I agree to the <a href="#" target="_blank">Terms of Service</a> and 
+                                    <a href="#" target="_blank">Privacy Policy</a>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success" id="submitBtn">
+                                <i class="fas fa-user-plus"></i> Create Account
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <hr>
+                    
+                    <div class="text-center">
+                        <p class="mb-0">Already have an account? 
+                            <a href="{{ url_for('login') }}">Login here</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function checkPasswordStrength() {
+        const password = document.getElementById('password').value;
+        const strengthDiv = document.getElementById('passwordStrength');
+        
+        if (password.length < 6) {
+            strengthDiv.innerHTML = 'Password too short';
+            strengthDiv.style.color = 'red';
+        } else if (password.length < 8) {
+            strengthDiv.innerHTML = 'Password strength: Weak';
+            strengthDiv.style.color = 'orange';
+        } else if (password.match(/[a-z]/) && password.match(/[A-Z]/) && password.match(/[0-9]/)) {
+            strengthDiv.innerHTML = 'Password strength: Strong';
+            strengthDiv.style.color = 'green';
+        } else {
+            strengthDiv.innerHTML = 'Password strength: Medium (add uppercase, lowercase, and numbers)';
+            strengthDiv.style.color = 'orange';
+        }
+    }
+    
+    function checkPasswordMatch() {
+        const password = document.getElementById('password').value;
+        const confirm = document.getElementById('confirm_password').value;
+        const matchDiv = document.getElementById('passwordMatch');
+        
+        if (password === confirm) {
+            matchDiv.innerHTML = 'Passwords match ✓';
+            matchDiv.style.color = 'green';
+        } else {
+            matchDiv.innerHTML = 'Passwords do not match ✗';
+            matchDiv.style.color = 'red';
+        }
+    }
+    
+    document.getElementById('registerForm').addEventListener('submit', function(e) {
+        const password = document.getElementById('password').value;
+        const confirm = document.getElementById('confirm_password').value;
+        
+        if (password !== confirm) {
+            e.preventDefault();
+            alert('Passwords do not match!');
+        }
+    });
+</script>
+{% endblock %}

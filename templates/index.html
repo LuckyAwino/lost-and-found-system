@@ -1,0 +1,331 @@
+{% extends "base.html" %}
+
+{% block title %}Campus Recovery Network - Find Lost Items{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="hero-section" style="background: linear-gradient(135deg, var(--primary-dark), var(--primary-color)); color: white; padding: 5rem 0; margin-bottom: 2rem; border-radius: 0 0 20px 20px;">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-4">Find What You Lost, Return What You Found</h1>
+                <p class="lead mb-4">Powered by advanced AI technology to help the campus community reconnect with lost items quickly and securely.</p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="{{ url_for('register') }}" class="btn btn-light btn-lg px-4">
+                        <i class="fas fa-rocket me-2"></i> Get Started Free
+                    </a>
+                    <a href="#features" class="btn btn-outline-light btn-lg px-4">
+                        <i class="fas fa-play-circle me-2"></i> Learn More
+                    </a>
+                </div>
+                <div class="mt-4">
+                    <span class="badge bg-light text-dark me-2"><i class="fas fa-shield-alt"></i> Secure</span>
+                    <span class="badge bg-light text-dark me-2"><i class="fas fa-robot"></i> AI-Powered</span>
+                    <span class="badge bg-light text-dark"><i class="fas fa-graduation-cap"></i> Campus-Focused</span>
+                </div>
+            </div>
+            <div class="col-lg-6 d-none d-lg-block">
+                <div class="position-relative">
+                    <div class="card bg-white text-dark p-4 shadow-lg" style="transform: rotate(3deg);">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="rounded-circle bg-success p-3 me-3">
+                                <i class="fas fa-robot fa-2x text-white"></i>
+                            </div>
+                            <div>
+                                <h5 class="mb-1">AI Image Recognition</h5>
+                                <p class="mb-0 small">Automatically identify items from photos</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card bg-white text-dark p-4 shadow-lg mt-4" style="transform: rotate(-2deg); margin-left: 30px;">
+                        <div class="d-flex align-items-center">
+                            <div class="rounded-circle bg-primary p-3 me-3">
+                                <i class="fas fa-bell fa-2x text-white"></i>
+                            </div>
+                            <div>
+                                <h5 class="mb-1">Instant Notifications</h5>
+                                <p class="mb-0 small">Get alerts when matches are found</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Statistics Section -->
+<section class="container my-5">
+    <div class="row g-4">
+        <div class="col-md-3 col-6">
+            <div class="stat-card">
+                <div class="stat-number" id="usersCount">0</div>
+                <div class="stat-label">Active Users</div>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="stat-card">
+                <div class="stat-number" id="itemsCount">0</div>
+                <div class="stat-label">Items Reported</div>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="stat-card">
+                <div class="stat-number" id="matchesCount">0</div>
+                <div class="stat-label">Successful Matches</div>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="stat-card">
+                <div class="stat-number" id="recoveryRate">0%</div>
+                <div class="stat-label">Recovery Rate</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section id="features" class="container my-5 py-5">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold mb-3" style="color: var(--primary-dark);">Powerful Features</h2>
+        <p class="lead">Everything you need to reunite with your lost items</p>
+    </div>
+    
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card h-100 text-center p-4">
+                <div class="feature-icon mb-4" style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--primary-light), var(--primary-color)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+                    <i class="fas fa-camera fa-2x text-white"></i>
+                </div>
+                <h4 class="card-title mb-3">AI Image Recognition</h4>
+                <p class="card-text">Upload photos and our AI automatically identifies and categorizes items using advanced computer vision models including YOLOv8, Vision Transformers, and EfficientNet.</p>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card h-100 text-center p-4">
+                <div class="feature-icon mb-4" style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--primary-light), var(--primary-color)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+                    <i class="fas fa-search fa-2x text-white"></i>
+                </div>
+                <h4 class="card-title mb-3">Smart Matching</h4>
+                <p class="card-text">Our automated match engine continuously scans for potential matches between lost and found items, notifying users instantly when a match is found.</p>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card h-100 text-center p-4">
+                <div class="feature-icon mb-4" style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--primary-light), var(--primary-color)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+                    <i class="fas fa-robot fa-2x text-white"></i>
+                </div>
+                <h4 class="card-title mb-3">AI Assistant</h4>
+                <p class="card-text">Chat with our intelligent assistant to report items, search for matches, or get help navigating the platform. Available 24/7.</p>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card h-100 text-center p-4">
+                <div class="feature-icon mb-4" style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--primary-light), var(--primary-color)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+                    <i class="fas fa-bell fa-2x text-white"></i>
+                </div>
+                <h4 class="card-title mb-3">Instant Notifications</h4>
+                <p class="card-text">Receive real-time notifications when your item is matched, when someone claims your found item, or when there are updates to your reports.</p>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card h-100 text-center p-4">
+                <div class="feature-icon mb-4" style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--primary-light), var(--primary-color)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+                    <i class="fas fa-chart-line fa-2x text-white"></i>
+                </div>
+                <h4 class="card-title mb-3">Analytics Dashboard</h4>
+                <p class="card-text">Track recovery rates, view trending lost item locations, and monitor system performance with comprehensive analytics.</p>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card h-100 text-center p-4">
+                <div class="feature-icon mb-4" style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--primary-light), var(--primary-color)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+                    <i class="fas fa-shield-alt fa-2x text-white"></i>
+                </div>
+                <h4 class="card-title mb-3">Secure Claims</h4>
+                <p class="card-text">Verified claiming process with proof submission and admin approval ensures items go to their rightful owners.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works -->
+<section id="how-it-works" class="container my-5 py-5" style="background-color: var(--light-bg); border-radius: 20px;">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold mb-3" style="color: var(--primary-dark);">How It Works</h2>
+        <p class="lead">Four simple steps to recover your lost items</p>
+    </div>
+    
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="how-it-works-step d-flex align-items-center mb-4 p-4 bg-white rounded shadow-sm">
+                <div class="step-number me-4" style="width: 50px; height: 50px; background: var(--primary-color); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: bold;">1</div>
+                <div>
+                    <h4>Create Your Account</h4>
+                    <p class="mb-0">Sign up for free in less than a minute. Use your campus email for verification.</p>
+                </div>
+            </div>
+            
+            <div class="how-it-works-step d-flex align-items-center mb-4 p-4 bg-white rounded shadow-sm">
+                <div class="step-number me-4" style="width: 50px; height: 50px; background: var(--primary-color); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: bold;">2</div>
+                <div>
+                    <h4>Report Your Item</h4>
+                    <p class="mb-0">Tell us what you lost or found. Upload photos and our AI will automatically extract details like category, color, and brand.</p>
+                </div>
+            </div>
+            
+            <div class="how-it-works-step d-flex align-items-center mb-4 p-4 bg-white rounded shadow-sm">
+                <div class="step-number me-4" style="width: 50px; height: 50px; background: var(--primary-color); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: bold;">3</div>
+                <div>
+                    <h4>AI Matching Engine</h4>
+                    <p class="mb-0">Our system continuously analyzes your report against thousands of other items, finding potential matches using multiple AI models.</p>
+                </div>
+            </div>
+            
+            <div class="how-it-works-step d-flex align-items-center p-4 bg-white rounded shadow-sm">
+                <div class="step-number me-4" style="width: 50px; height: 50px; background: var(--primary-color); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: bold;">4</div>
+                <div>
+                    <h4>Get Notified & Reunite</h4>
+                    <p class="mb-0">We'll notify you immediately when a match is found. Use our secure claim process to prove ownership and get your item back.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="text-center mt-5">
+        <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg px-5">
+            <i class="fas fa-play me-2"></i> Get Started Now
+        </a>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section id="testimonials" class="container my-5 py-5">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold mb-3" style="color: var(--primary-dark);">Success Stories</h2>
+        <p class="lead">See how we've helped our community</p>
+    </div>
+    
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="mb-3 text-warning">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="card-text">"I lost my laptop in the library and thought it was gone forever. Within 24 hours of reporting it, the AI found a match and I got it back!"</p>
+                    <div class="d-flex align-items-center mt-3">
+                        <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                            <span>JD</span>
+                        </div>
+                        <div class="ms-3">
+                            <h6 class="mb-0">James D.</h6>
+                            <small class="text-muted">Computer Science Student</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="mb-3 text-warning">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="card-text">"Found a wallet in the cafeteria. Uploaded a photo and the system automatically matched it with the owner's lost report. So easy!"</p>
+                    <div class="d-flex align-items-center mt-3">
+                        <div class="rounded-circle bg-success text-white d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                            <span>SM</span>
+                        </div>
+                        <div class="ms-3">
+                            <h6 class="mb-0">Sarah M.</h6>
+                            <small class="text-muted">Staff Member</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="mb-3 text-warning">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="card-text">"The AI assistant helped me report my lost phone step by step. The automated matching found it in a lost items report within hours!"</p>
+                    <div class="d-flex align-items-center mt-3">
+                        <div class="rounded-circle bg-info text-white d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                            <span>PK</span>
+                        </div>
+                        <div class="ms-3">
+                            <h6 class="mb-0">Peter K.</h6>
+                            <small class="text-muted">Graduate Student</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="container my-5 py-5">
+    <div class="card bg-primary text-white p-5 text-center">
+        <h2 class="mb-4">Ready to Find Your Lost Items?</h2>
+        <p class="lead mb-4">Join hundreds of campus community members who have successfully reunited with their belongings.</p>
+        <div class="d-flex justify-content-center gap-3">
+            <a href="{{ url_for('register') }}" class="btn btn-light btn-lg px-5">
+                <i class="fas fa-user-plus me-2"></i> Sign Up Free
+            </a>
+            <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-lg px-5">
+                <i class="fas fa-sign-in-alt me-2"></i> Login
+            </a>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Animate statistics
+    function animateCounter(element, start, end, duration) {
+        let startTimestamp = null;
+        const step = (timestamp) => {
+            if (!startTimestamp) startTimestamp = timestamp;
+            const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+            const value = Math.floor(progress * (end - start) + start);
+            element.textContent = value + (element.id === 'recoveryRate' ? '%' : '');
+            if (progress < 1) {
+                window.requestAnimationFrame(step);
+            }
+        };
+        window.requestAnimationFrame(step);
+    }
+    
+    // Simulate statistics (would be replaced with real API data in production)
+    document.addEventListener('DOMContentLoaded', function() {
+        setTimeout(() => {
+            animateCounter(document.getElementById('usersCount'), 0, 2543, 1500);
+            animateCounter(document.getElementById('itemsCount'), 0, 5678, 1500);
+            animateCounter(document.getElementById('matchesCount'), 0, 1892, 1500);
+            animateCounter(document.getElementById('recoveryRate'), 0, 87, 1500);
+        }, 500);
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,414 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Campus Recovery Network{% endblock %}
+
+{% block content %}
+<!-- Welcome Section -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2><i class="fas fa-tachometer-alt"></i> Welcome back, {{ session.get('username') }}!</h2>
+        <p class="text-muted">Here's what's happening with your items</p>
+    </div>
+    <div>
+        <a href="{{ url_for('report') }}" class="btn btn-primary">
+            <i class="fas fa-plus-circle"></i> Report New Item
+        </a>
+    </div>
+</div>
+
+<!-- Statistics Cards -->
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-number">{{ total_items }}</div>
+            <div class="stat-label">Total Items</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-number">{{ lost_count }}</div>
+            <div class="stat-label">Lost Items</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-number">{{ found_count }}</div>
+            <div class="stat-label">Found Items</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-number">{{ resolved_count }}</div>
+            <div class="stat-label">Reunited</div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header bg-light">
+                <h5 class="mb-0"><i class="fas fa-bolt"></i> Quick Actions</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3 mb-2">
+                        <a href="{{ url_for('report') }}?type=lost" class="btn btn-outline-danger w-100">
+                            <i class="fas fa-search"></i> Report Lost
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-2">
+                        <a href="{{ url_for('report') }}?type=found" class="btn btn-outline-success w-100">
+                            <i class="fas fa-hand-holding"></i> Report Found
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-2">
+                        <a href="{{ url_for('search') }}" class="btn btn-outline-primary w-100">
+                            <i class="fas fa-search"></i> Search Items
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-2">
+                        <button class="btn btn-outline-info w-100" onclick="toggleChat()">
+                            <i class="fas fa-robot"></i> Chat with AI
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Recent Lost Items -->
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <div class="card-header bg-danger text-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="fas fa-search"></i> Recently Lost Items</h5>
+                <span class="badge bg-light text-dark">{{ lost_items|length }}</span>
+            </div>
+            <div class="card-body" style="max-height: 500px; overflow-y: auto;">
+                {% if lost_items %}
+                <div class="list-group">
+                    {% for item in lost_items %}
+                    <a href="{{ url_for('view_item', item_id=item.id) }}" class="list-group-item list-group-item-action bg-transparent border-secondary">
+                        <div class="d-flex">
+                            <div class="flex-shrink-0">
+                                {% if item.image_path %}
+                                <img src="{{ url_for('static', filename='uploads/' + item.image_path) }}" 
+                                     class="rounded" style="width: 60px; height: 60px; object-fit: cover;">
+                                {% else %}
+                                <div class="bg-secondary rounded d-flex align-items-center justify-content-center" 
+                                     style="width: 60px; height: 60px;">
+                                    <i class="fas fa-image text-white"></i>
+                                </div>
+                                {% endif %}
+                            </div>
+                            <div class="flex-grow-1 ms-3">
+                                <h6 class="mb-1">{{ item.title }}</h6>
+                                <p class="small text-muted mb-1">{{ item.description[:100] }}...</p>
+                                <small>
+                                    <i class="fas fa-map-marker-alt"></i> {{ item.location }}
+                                    <i class="fas fa-clock ms-2"></i> {{ item.created_at[:10] }}
+                                </small>
+                            </div>
+                        </div>
+                    </a>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="text-center py-5">
+                    <i class="fas fa-search fa-3x text-muted mb-3"></i>
+                    <h6>No Lost Items</h6>
+                    <p class="text-muted">No lost items reported recently</p>
+                </div>
+                {% endif %}
+            </div>
+            <div class="card-footer bg-transparent">
+                <a href="{{ url_for('search') }}?type=lost" class="btn btn-outline-danger btn-sm w-100">
+                    View All Lost Items
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Recent Found Items -->
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="fas fa-hand-holding"></i> Recently Found Items</h5>
+                <span class="badge bg-light text-dark">{{ found_items|length }}</span>
+            </div>
+            <div class="card-body" style="max-height: 500px; overflow-y: auto;">
+                {% if found_items %}
+                <div class="list-group">
+                    {% for item in found_items %}
+                    <a href="{{ url_for('view_item', item_id=item.id) }}" class="list-group-item list-group-item-action bg-transparent border-secondary">
+                        <div class="d-flex">
+                            <div class="flex-shrink-0">
+                                {% if item.image_path %}
+                                <img src="{{ url_for('static', filename='uploads/' + item.image_path) }}" 
+                                     class="rounded" style="width: 60px; height: 60px; object-fit: cover;">
+                                {% else %}
+                                <div class="bg-secondary rounded d-flex align-items-center justify-content-center" 
+                                     style="width: 60px; height: 60px;">
+                                    <i class="fas fa-image text-white"></i>
+                                </div>
+                                {% endif %}
+                            </div>
+                            <div class="flex-grow-1 ms-3">
+                                <h6 class="mb-1">{{ item.title }}</h6>
+                                <p class="small text-muted mb-1">{{ item.description[:100] }}...</p>
+                                <small>
+                                    <i class="fas fa-map-marker-alt"></i> {{ item.location }}
+                                    <i class="fas fa-clock ms-2"></i> {{ item.created_at[:10] }}
+                                </small>
+                            </div>
+                        </div>
+                    </a>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="text-center py-5">
+                    <i class="fas fa-hand-holding fa-3x text-muted mb-3"></i>
+                    <h6>No Found Items</h6>
+                    <p class="text-muted">No found items reported recently</p>
+                </div>
+                {% endif %}
+            </div>
+            <div class="card-footer bg-transparent">
+                <a href="{{ url_for('search') }}?type=found" class="btn btn-outline-success btn-sm w-100">
+                    View All Found Items
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- AI Matches Section -->
+{% if matches %}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0"><i class="fas fa-robot"></i> Your AI Matches</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    {% for match in matches %}
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100 border-{% if match.match_score > 0.7 %}success{% elif match.match_score > 0.5 %}warning{% else %}info{% endif %}">
+                            <div class="match-badge">{{ "%.1f"|format(match.match_score * 100) }}% Match</div>
+                            <div class="card-body">
+                                <h6>
+                                    <a href="{{ url_for('view_item', item_id=match.lost_item_id) }}">
+                                        Lost: {{ match.lost_title }}
+                                    </a>
+                                </h6>
+                                <h6>
+                                    <a href="{{ url_for('view_item', item_id=match.found_item_id) }}">
+                                        Found: {{ match.found_title }}
+                                    </a>
+                                </h6>
+                                <p class="small text-muted mt-2">
+                                    <i class="fas fa-clock"></i> {{ match.created_at[:10] }}
+                                </p>
+                                <span class="badge bg-{% if match.status == 'accepted' %}success{% elif match.status == 'rejected' %}danger{% else %}warning{% endif %}">
+                                    {{ match.status }}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- Your Recent Activity -->
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="fas fa-history"></i> Your Recent Activity</h5>
+            </div>
+            <div class="card-body">
+                {% if user_items %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Type</th>
+                                <th>Item</th>
+                                <th>Category</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in user_items %}
+                            <tr>
+                                <td>
+                                    <span class="badge {% if item.item_type == 'lost' %}bg-danger{% else %}bg-success{% endif %}">
+                                        {{ item.item_type|upper }}
+                                    </span>
+                                </td>
+                                <td>{{ item.title|truncate(30) }}</td>
+                                <td>{{ item.item_category|title }}</td>
+                                <td>
+                                    <span class="badge bg-{% if item.status == 'active' %}info{% elif item.status == 'resolved' %}success{% else %}warning{% endif %}">
+                                        {{ item.status|upper }}
+                                    </span>
+                                </td>
+                                <td>{{ item.created_at[:10] }}</td>
+                                <td>
+                                    <a href="{{ url_for('view_item', item_id=item.id) }}" 
+                                       class="btn btn-sm btn-outline-primary">
+                                        <i class="fas fa-eye"></i> View
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center py-4">
+                    <i class="fas fa-box-open fa-3x text-muted mb-3"></i>
+                    <h6>No Activity Yet</h6>
+                    <p class="text-muted mb-3">You haven't reported any items yet.</p>
+                    <a href="{{ url_for('report') }}" class="btn btn-primary">
+                        <i class="fas fa-plus-circle"></i> Report Your First Item
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Satisfaction Rating Modal -->
+<div class="modal fade" id="satisfactionModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title"><i class="fas fa-smile"></i> How was your experience?</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-center">
+                <p>Please rate your experience with our platform:</p>
+                <div class="rating-stars mb-3">
+                    <i class="far fa-star fa-2x rating-star" data-rating="1" onclick="setRating(1)"></i>
+                    <i class="far fa-star fa-2x rating-star" data-rating="2" onclick="setRating(2)"></i>
+                    <i class="far fa-star fa-2x rating-star" data-rating="3" onclick="setRating(3)"></i>
+                    <i class="far fa-star fa-2x rating-star" data-rating="4" onclick="setRating(4)"></i>
+                    <i class="far fa-star fa-2x rating-star" data-rating="5" onclick="setRating(5)"></i>
+                </div>
+                <div id="ratingFeedback" style="display: none;">
+                    <textarea class="form-control mb-3" id="feedbackText" rows="3" 
+                              placeholder="Any additional feedback? (optional)"></textarea>
+                    <button class="btn btn-primary" onclick="submitRating()">Submit Rating</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Animate statistics
+    document.addEventListener('DOMContentLoaded', function() {
+        animateCounter(document.getElementById('totalItems'), 0, {{ total_items }}, 1500);
+        animateCounter(document.getElementById('lostCount'), 0, {{ lost_count }}, 1500);
+        animateCounter(document.getElementById('foundCount'), 0, {{ found_count }}, 1500);
+        animateCounter(document.getElementById('resolvedCount'), 0, {{ resolved_count }}, 1500);
+    });
+    
+    function animateCounter(element, start, end, duration) {
+        if (!element) return;
+        let startTimestamp = null;
+        const step = (timestamp) => {
+            if (!startTimestamp) startTimestamp = timestamp;
+            const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+            const value = Math.floor(progress * (end - start) + start);
+            element.textContent = value;
+            if (progress < 1) {
+                window.requestAnimationFrame(step);
+            }
+        };
+        window.requestAnimationFrame(step);
+    }
+    
+    // Satisfaction rating
+    let currentRating = 0;
+    
+    function setRating(rating) {
+        currentRating = rating;
+        const stars = document.querySelectorAll('.rating-star');
+        
+        stars.forEach((star, index) => {
+            if (index < rating) {
+                star.classList.remove('far');
+                star.classList.add('fas', 'text-warning');
+            } else {
+                star.classList.remove('fas', 'text-warning');
+                star.classList.add('far');
+            }
+        });
+        
+        document.getElementById('ratingFeedback').style.display = 'block';
+    }
+    
+    async function submitRating() {
+        const feedback = document.getElementById('feedbackText').value;
+        
+        try {
+            const response = await fetch('/api/satisfaction', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    rating: currentRating,
+                    feedback: feedback
+                })
+            });
+            
+            const data = await response.json();
+            
+            if (data.success) {
+                bootstrap.Modal.getInstance(document.getElementById('satisfactionModal')).hide();
+                // Show toast notification
+                showToast('Thank you for your feedback!');
+            }
+        } catch (error) {
+            console.error('Error submitting rating:', error);
+        }
+    }
+    
+    function showToast(message) {
+        const toast = document.createElement('div');
+        toast.className = 'toast align-items-center text-bg-success border-0 position-fixed bottom-0 end-0 m-3';
+        toast.setAttribute('role', 'alert');
+        toast.innerHTML = `
+            <div class="d-flex">
+                <div class="toast-body">${message}</div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+            </div>
+        `;
+        document.body.appendChild(toast);
+        new bootstrap.Toast(toast).show();
+        setTimeout(() => toast.remove(), 3000);
+    }
+    
+    // Show satisfaction modal after 30 seconds if not shown before
+    setTimeout(() => {
+        if (!localStorage.getItem('satisfactionShown_{{ session.user_id }}')) {
+            new bootstrap.Modal(document.getElementById('satisfactionModal')).show();
+            localStorage.setItem('satisfactionShown_{{ session.user_id }}', 'true');
+        }
+    }, 30000);
+</script>
+{% endblock %}

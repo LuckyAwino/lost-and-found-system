@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Server Error - Campus Recovery Network{% endblock %}
+
+{% block content %}
+<div class="container text-center py-5">
+    <div class="py-5">
+        <i class="fas fa-exclamation-triangle fa-5x text-warning mb-4"></i>
+        <h1 class="display-4">500</h1>
+        <h2 class="mb-4">Server Error</h2>
+        <p class="lead mb-4">Something went wrong on our end. Please try again later.</p>
+        <div class="d-flex justify-content-center gap-3">
+            <a href="{{ url_for('index') }}" class="btn btn-primary">
+                <i class="fas fa-home"></i> Go Home
+            </a>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-outline-primary">
+                <i class="fas fa-tachometer-alt"></i> Dashboard
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

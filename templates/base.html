@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Campus Recovery Network{% endblock %}</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Chart.js for analytics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            --primary-dark: #1a5f23;
+            --primary-color: #2e7d32;
+            --primary-light: #4caf50;
+            --secondary-dark: #00695c;
+            --secondary-color: #00897b;
+            --accent-color: #7cb342;
+            --success-color: #43a047;
+            --warning-color: #ffb300;
+            --danger-color: #e53935;
+            --light-bg: #f1f8e9;
+            --dark-bg: #1b5e20;
+            --text-dark: #2e7d32;
+            --text-light: #ffffff;
+            --card-bg: #ffffff;
+            --body-bg: #f8fdf8;
+            --border-color: rgba(46, 125, 50, 0.1);
+            --shadow-color: rgba(46, 125, 50, 0.1);
+        }
+        
+        .dark-mode {
+            --primary-dark: #4caf50;
+            --primary-color: #66bb6a;
+            --primary-light: #81c784;
+            --secondary-dark: #26a69a;
+            --secondary-color: #4db6ac;
+            --accent-color: #9ccc65;
+            --success-color: #66bb6a;
+            --warning-color: #ffca28;
+            --danger-color: #ef5350;
+            --light-bg: #1a1a1a;
+            --dark-bg: #0d1f0d;
+            --text-dark: #e0e0e0;
+            --text-light: #ffffff;
+            --card-bg: #2d2d2d;
+            --body-bg: #121212;
+            --border-color: rgba(255, 255, 255, 0.1);
+            --shadow-color: rgba(0, 0, 0, 0.3);
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--body-bg);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: var(--primary-dark) !important;
+        }
+        
+        .navbar {
+            background-color: var(--card-bg) !important;
+            box-shadow: 0 2px 10px var(--shadow-color);
+            transition: background-color 0.3s ease;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .nav-link {
+            color: var(--text-dark) !important;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary-color) !important;
+        }
+        
+        .card {
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            box-shadow: 0 4px 6px var(--shadow-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+            margin-bottom: 1.5rem;
+            background-color: var(--card-bg);
+            color: var(--text-dark);
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px var(--shadow-color);
+        }
+        
+        .card-header {
+            background-color: rgba(46, 125, 50, 0.1);
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-dark);
+        }
+        
+        .card-img-top {
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px 10px 0 0;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            transition: all 0.3s ease;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            border-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(46, 125, 50, 0.3);
+        }
+        
+        .btn-success {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background-color: #689f38;
+            border-color: #689f38;
+        }
+        
+        .btn-outline-primary {
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        .btn-outline-primary:hover {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            color: white;
+        }
+        
+        .match-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: var(--success-color);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            z-index: 10;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        .chat-container {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            width: 350px;
+            z-index: 1000;
+        }
+        
+        .chat-window {
+            display: none;
+            height: 500px;
+            background: var(--card-bg);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border: 1px solid var(--border-color);
+            flex-direction: column;
+        }
+        
+        .chat-header {
+            background: var(--primary-color);
+            color: var(--text-light);
+            padding: 15px;
+            border-radius: 10px 10px 0 0;
+            flex-shrink: 0;
+        }
+        
+        .chat-messages {
+            height: 350px;
+            overflow-y: auto;
+            padding: 15px;
+            flex-grow: 1;
+        }
+        
+        .message {
+            margin-bottom: 10px;
+            padding: 10px;
+            border-radius: 10px;
+            max-width: 80%;
+            word-wrap: break-word;
+        }
+        
+        .user-message {
+            background: rgba(76, 175, 80, 0.1);
+            margin-left: auto;
+            border: 1px solid var(--border-color);
+        }
+        
+        .ai-message {
+            background: rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+        }
+        
+        .dark-mode .ai-message {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .chat-input {
+            border-top: 1px solid var(--border-color);
+            padding: 15px;
+            background: var(--card-bg);
+            border-radius: 0 0 10px 10px;
+            flex-shrink: 0;
+        }
+        
+        .floating-chat-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            color: var(--text-light);
+            border: none;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            z-index: 1001;
+            transition: all 0.3s ease;
+        }
+        
+        .floating-chat-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+        }
+        
+        .stat-card {
+            text-align: center;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            background: var(--card-bg);
+            border-left: 4px solid var(--primary-color);
+            border: 1px solid var(--border-color);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .stat-label {
+            color: var(--text-dark);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.8;
+        }
+        
+        footer {
+            margin-top: auto;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            padding: 2rem 0;
+            transition: background-color 0.3s ease;
+        }
+        
+        footer a {
+            color: var(--text-light);
+            text-decoration: none;
+        }
+        
+        footer a:hover {
+            color: var(--primary-light);
+            text-decoration: underline;
+        }
+        
+        .item-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border-color);
+        }
+        
+        .premium-badge {
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            color: #333;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .hotspot-map {
+            background: var(--light-bg);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border-color);
+        }
+        
+        .dark-mode .hotspot-map {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .hotspot-item {
+            padding: 10px;
+            margin-bottom: 10px;
+            background: var(--card-bg);
+            border-radius: 5px;
+            border-left: 4px solid var(--primary-color);
+            border: 1px solid var(--border-color);
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(76, 175, 80, 0.2);
+            border-top: 4px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .table {
+            color: var(--text-dark);
+        }
+        
+        .table-hover tbody tr:hover {
+            background-color: rgba(76, 175, 80, 0.1);
+        }
+        
+        .alert {
+            border: none;
+            border-left: 4px solid;
+            background-color: var(--card-bg);
+            color: var(--text-dark);
+        }
+        
+        .alert-success {
+            border-left-color: var(--success-color);
+        }
+        
+        .alert-danger {
+            border-left-color: var(--danger-color);
+        }
+        
+        .alert-warning {
+            border-left-color: var(--warning-color);
+        }
+        
+        .alert-info {
+            border-left-color: var(--secondary-color);
+        }
+        
+        .form-control, .form-select {
+            background-color: var(--card-bg);
+            color: var(--text-dark);
+            border: 1px solid var(--border-color);
+        }
+        
+        .form-control:focus, .form-select:focus {
+            background-color: var(--card-bg);
+            color: var(--text-dark);
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.25rem rgba(76, 175, 80, 0.25);
+        }
+        
+        .form-control:disabled, .form-control[readonly] {
+            background-color: rgba(0, 0, 0, 0.05);
+        }
+        
+        .form-text {
+            color: var(--text-dark);
+            opacity: 0.7;
+        }
+        
+        .form-check-input {
+            background-color: var(--card-bg);
+            border-color: var(--border-color);
+        }
+        
+        .form-check-input:checked {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        .theme-toggle-btn {
+            width: 100%;
+            text-align: left;
+            padding: 8px 16px;
+            border: none;
+            background: transparent;
+            color: var(--text-dark);
+        }
+        
+        .theme-toggle-btn:hover {
+            background-color: rgba(76, 175, 80, 0.1);
+        }
+        
+        .dropdown-menu {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+        }
+        
+        .dropdown-item {
+            color: var(--text-dark);
+        }
+        
+        .dropdown-item:hover {
+            background-color: rgba(76, 175, 80, 0.1);
+            color: var(--text-dark);
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: 0;
+            right: 0;
+            transform: translate(50%, -50%);
+            font-size: 0.7rem;
+            padding: 0.25em 0.5em;
+            min-width: 1.5em;
+        }
+        
+        /* Logo styling */
+        .navbar-logo {
+            height: 40px;
+            width: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 10px;
+            transition: transform 0.3s ease;
+        }
+        
+        .navbar-logo:hover {
+            transform: scale(1.05);
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .logo-container:hover {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Enhanced Chat Styles */
+        .typing-indicator {
+            font-style: italic;
+            opacity: 0.8;
+        }
+
+        .chat-message-image {
+            max-width: 200px;
+            max-height: 150px;
+            border-radius: 8px;
+            margin: 5px 0;
+            border: 2px solid var(--border-color);
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+        
+        .chat-message-image:hover {
+            transform: scale(1.05);
+        }
+
+        .chat-report-step {
+            background: rgba(76, 175, 80, 0.1);
+            border-left: 4px solid var(--primary-color);
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 4px;
+        }
+
+        .rating-star {
+            cursor: pointer;
+            transition: color 0.2s ease;
+            margin: 0 5px;
+        }
+        
+        .rating-star:hover {
+            transform: scale(1.1);
+        }
+
+        /* Progress bar animation */
+        .progress-bar-animated {
+            background-image: linear-gradient(
+                45deg,
+                rgba(255, 255, 255, 0.15) 25%,
+                transparent 25%,
+                transparent 50%,
+                rgba(255, 255, 255, 0.15) 50%,
+                rgba(255, 255, 255, 0.15) 75%,
+                transparent 75%,
+                transparent
+            );
+            background-size: 1rem 1rem;
+            animation: progress-bar-stripes 1s linear infinite;
+        }
+
+        @keyframes progress-bar-stripes {
+            0% { background-position: 1rem 0; }
+            100% { background-position: 0 0; }
+        }
+
+        /* Modal styles */
+        .modal-content {
+            background-color: var(--card-bg);
+            color: var(--text-dark);
+            border: 1px solid var(--border-color);
+        }
+
+        .modal-header {
+            border-bottom: 1px solid var(--border-color);
+            background-color: var(--primary-color);
+            color: var(--text-light);
+        }
+
+        .modal-footer {
+            border-top: 1px solid var(--border-color);
+        }
+
+        .btn-close {
+            filter: brightness(0) invert(1);
+        }
+
+        /* File upload styling */
+        #fileUploadSection {
+            padding: 10px;
+            background: rgba(76, 175, 80, 0.05);
+            border-radius: 8px;
+            border: 1px dashed var(--border-color);
+            margin-bottom: 10px;
+        }
+
+        /* Chat status indicators */
+        #reportProgress {
+            padding: 8px;
+            background: rgba(76, 175, 80, 0.1);
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 10px;
+        }
+
+        /* Enhanced message styling */
+        .message strong {
+            color: var(--primary-color);
+        }
+
+        .message em {
+            opacity: 0.8;
+        }
+
+        .message ul, .message ol {
+            margin-left: 20px;
+            margin-bottom: 10px;
+        }
+
+        .message li {
+            margin-bottom: 5px;
+        }
+
+        /* AI Analysis Status */
+        .ai-analysis-status {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px;
+            border-radius: 8px;
+            margin: 10px 0;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.8; }
+            100% { opacity: 1; }
+        }
+        
+        /* Detection Results */
+        .detection-result {
+            background: rgba(76, 175, 80, 0.1);
+            border-left: 4px solid var(--primary-color);
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        
+        .detection-item {
+            display: inline-block;
+            background: var(--primary-color);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin: 5px;
+            font-size: 0.9rem;
+        }
+        
+        /* Submit button animation */
+        #submitReportBtn {
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        /* Edit command buttons */
+        .edit-command-btn {
+            background: rgba(76, 175, 80, 0.1);
+            border: 1px solid var(--border-color);
+            color: var(--text-dark);
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin: 2px;
+            transition: all 0.2s ease;
+        }
+        
+        .edit-command-btn:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Pagination */
+        .page-link {
+            background-color: var(--card-bg);
+            border-color: var(--border-color);
+            color: var(--text-dark);
+        }
+        
+        .page-link:hover {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            color: white;
+        }
+        
+        .page-item.active .page-link {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .chat-container {
+                width: 90%;
+                right: 5%;
+                left: 5%;
+            }
+            
+            .stat-number {
+                font-size: 1.8rem;
+            }
+            
+            .btn-group-sm .btn {
+                padding: 0.25rem 0.5rem;
+                font-size: 0.75rem;
+            }
+            
+            .table-responsive {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container">
+            <!-- Logo and Brand Name -->
+            <a class="logo-container" href="{% if session.get('user_id') %}{{ url_for('dashboard') }}{% else %}{{ url_for('index') }}{% endif %}">
+                <img src="{{ url_for('static', filename='logo.png') }}" alt="Campus Recovery Network Logo" class="navbar-logo rounded-circle">
+                <span class="navbar-brand">
+                    Campus Recovery Network
+                </span>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    {% if session.get('user_id') %}
+                    <!-- Navigation for logged in users -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('dashboard') }}">
+                            <i class="fas fa-tachometer-alt"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('search') }}">
+                            <i class="fas fa-search"></i> Search
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('report') }}">
+                            <i class="fas fa-plus-circle"></i> Report
+                        </a>
+                    </li>
+                    
+                    <!-- Notifications -->
+                    <li class="nav-item position-relative">
+                        <a class="nav-link" href="{{ url_for('notifications_page') }}">
+                            <i class="fas fa-bell"></i> Notifications
+                            {% if unread_count and unread_count > 0 %}
+                            <span class="badge bg-danger notification-badge">{{ unread_count }}</span>
+                            {% endif %}
+                        </a>
+                    </li>
+                    
+                    {% if session.get('role') == 'admin' %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('admin_dashboard') }}">
+                            <i class="fas fa-cog"></i> Admin
+                        </a>
+                    </li>
+                    {% endif %}
+                    
+                    <!-- User Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle position-relative" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user-circle"></i> {{ session.get('username') }}
+                            {% if session.get('role') == 'admin' %}
+                            <span class="badge bg-danger ms-1">Admin</span>
+                            {% endif %}
+                            {% if session.get('is_premium') %}
+                            <span class="premium-badge ms-1">Premium</span>
+                            {% endif %}
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="{{ url_for('dashboard') }}">
+                                <i class="fas fa-tachometer-alt"></i> Dashboard
+                            </a></li>
+                            <li><a class="dropdown-item" href="#">
+                                <i class="fas fa-user-circle"></i> Profile
+                            </a></li>
+                            <li><a class="dropdown-item" href="#">
+                                <i class="fas fa-crown"></i> Premium Features
+                            </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <!-- Theme Toggle in Dropdown -->
+                            <li>
+                                <button class="dropdown-item theme-toggle-btn" onclick="toggleTheme()">
+                                    <i class="fas fa-moon" id="themeIconDropdown"></i> 
+                                    <span id="themeText">Dark Mode</span>
+                                </button>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="{{ url_for('logout') }}">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </a></li>
+                        </ul>
+                    </li>
+                    {% else %}
+                    <!-- Navigation for non-logged in users -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features">Features</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#how-it-works">How It Works</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#testimonials">Testimonials</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('login') }}">
+                            <i class="fas fa-sign-in-alt"></i> Login
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-primary ms-2" href="{{ url_for('register') }}">
+                            <i class="fas fa-user-plus"></i> Register
+                        </a>
+                    </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Flash Messages -->
+    <div class="container mt-3">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    <!-- Main Content -->
+    <main class="container my-4">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5>Campus Recovery Network</h5>
+                    <p>Powered by AI to help you find lost items quickly and efficiently.</p>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-light"><i class="fab fa-facebook fa-lg"></i></a>
+                        <a href="#" class="text-light"><i class="fab fa-twitter fa-lg"></i></a>
+                        <a href="#" class="text-light"><i class="fab fa-instagram fa-lg"></i></a>
+                        <a href="#" class="text-light"><i class="fab fa-linkedin fa-lg"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-2 col-md-6 mb-4">
+                    <h6 class="mb-3">Quick Links</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="{% if session.get('user_id') %}{{ url_for('dashboard') }}{% else %}{{ url_for('index') }}{% endif %}" class="text-light">Home</a></li>
+                        <li class="mb-2"><a href="{{ url_for('search') }}" class="text-light">Search Items</a></li>
+                        <li class="mb-2"><a href="{{ url_for('report') }}" class="text-light">Report Item</a></li>
+                        <li class="mb-2"><a href="#" class="text-light">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h6 class="mb-3">Resources</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-light">Help Center</a></li>
+                        <li class="mb-2"><a href="#" class="text-light">Privacy Policy</a></li>
+                        <li class="mb-2"><a href="#" class="text-light">Terms of Service</a></li>
+                        <li class="mb-2"><a href="#" class="text-light">Community Guidelines</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h6 class="mb-3">Contact</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="fas fa-envelope me-2"></i> support@campusrecovery.com</li>
+                        <li class="mb-2"><i class="fas fa-phone me-2"></i> +1 (555) 123-4567</li>
+                        <li class="mb-2"><i class="fas fa-map-marker-alt me-2"></i> 123 University Ave, Campus City</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="bg-light opacity-25">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2024 Campus Recovery Network. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0">Made with <i class="fas fa-heart text-danger"></i> for the community</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chatbot Button and Window -->
+    {% if session.get('user_id') %}
+    <button class="floating-chat-btn" onclick="toggleChat()">
+        <i class="fas fa-robot"></i>
+        {% if unread_chat_count and unread_chat_count > 0 %}
+        <span class="badge bg-danger notification-badge" style="transform: translate(30%, -30%);">{{ unread_chat_count }}</span>
+        {% endif %}
+    </button>
+    
+    <div class="chat-container">
+        <div class="chat-window" id="chatWindow">
+            <div class="chat-header d-flex justify-content-between align-items-center">
+                <div>
+                    <h6 class="mb-0"><i class="fas fa-robot"></i> AI Assistant</h6>
+                    <small class="text-light opacity-75" id="chatStatus">Online</small>
+                </div>
+                <div class="dropdown">
+                    <button class="btn btn-sm btn-light dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="#" onclick="clearChatHistory()">
+                            <i class="fas fa-trash"></i> Clear History
+                        </a></li>
+                        <li><a class="dropdown-item" href="#" onclick="showChatHistory()">
+                            <i class="fas fa-history"></i> View History
+                        </a></li>
+                        <li><a class="dropdown-item" href="#" onclick="showQuickHelp()">
+                            <i class="fas fa-question-circle"></i> Quick Help
+                        </a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="#" onclick="toggleChat()">
+                            <i class="fas fa-times"></i> Close
+                        </a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <!-- Messages will be loaded here -->
+            </div>
+            <div class="chat-input">
+                <div class="input-group mb-2">
+                    <input type="text" class="form-control" id="chatInput" 
+                           placeholder="Type your message..." 
+                           onkeypress="if(event.key === 'Enter') sendMessage()">
+                    <button class="btn btn-primary" onclick="sendMessage()">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                    <button class="btn btn-outline-secondary" onclick="showFileUpload()" title="Upload Image">
+                        <i class="fas fa-paperclip"></i>
+                    </button>
+                </div>
+                
+                <!-- File upload section -->
+                <div id="fileUploadSection" class="mb-2" style="display: none;">
+                    <input type="file" id="chatImageUpload" accept="image/*" style="display: none;">
+                    <div class="d-flex align-items-center">
+                        <button class="btn btn-sm btn-outline-primary me-2" onclick="document.getElementById('chatImageUpload').click()">
+                            <i class="fas fa-image"></i> Choose
+                        </button>
+                        <span id="selectedFileName" class="small text-muted">No file selected</span>
+                        <button class="btn btn-sm btn-success ms-auto" onclick="uploadChatImage()" id="uploadImageBtn">
+                            <i class="fas fa-upload"></i> Upload
+                        </button>
+                        <button class="btn btn-sm btn-outline-secondary ms-1" onclick="hideFileUpload()">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="mt-2 text-center" id="uploadStatus"></div>
+                </div>
+                
+                <!-- Report progress indicator -->
+                <div id="reportProgress" style="display: none;" class="mb-2">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <small class="text-muted" id="reportStepText">Starting report...</small>
+                        <span class="badge bg-info" id="reportProgressPercent">0%</span>
+                    </div>
+                    <div class="progress" style="height: 8px;">
+                        <div class="progress-bar progress-bar-striped progress-bar-animated" 
+                             id="reportProgressBar" style="width: 0%"></div>
+                    </div>
+                    <div class="mt-2 d-flex justify-content-end">
+                        <button class="btn btn-sm btn-outline-danger" onclick="cancelReport()">
+                            <i class="fas fa-times"></i> Cancel Report
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- AI Analysis Status (shown during image processing) -->
+                <div id="aiAnalysisStatus" style="display: none;" class="ai-analysis-status mb-2">
+                    <div class="d-flex align-items-center">
+                        <div class="spinner-border spinner-border-sm me-2" role="status"></div>
+                        <span id="aiAnalysisText">AI is analyzing your image...</span>
+                    </div>
+                </div>
+                
+                <!-- Quick action buttons -->
+                <div class="mt-2">
+                    <small class="text-muted">Quick actions:</small>
+                    <div class="d-flex flex-wrap gap-1 mt-1">
+                        <button class="btn btn-sm btn-outline-primary" onclick="quickAction('report lost item')">
+                            <i class="fas fa-search"></i> Report Lost
+                        </button>
+                        <button class="btn btn-sm btn-outline-primary" onclick="quickAction('report found item')">
+                            <i class="fas fa-hand-holding-heart"></i> Report Found
+                        </button>
+                        <button class="btn btn-sm btn-outline-primary" onclick="quickAction('How do I search?')">
+                            <i class="fas fa-question-circle"></i> Help
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script>
+        // Theme toggle functionality
+        const body = document.body;
+        const themeIcon = document.getElementById('themeIconDropdown');
+        const themeText = document.getElementById('themeText');
+        
+        // Check for saved theme preference
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        if (savedTheme === 'dark') {
+            body.classList.add('dark-mode');
+            if (themeIcon) {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+                themeText.textContent = 'Light Mode';
+            }
+        } else {
+            if (themeText) themeText.textContent = 'Dark Mode';
+        }
+        
+        function toggleTheme() {
+            if (body.classList.contains('dark-mode')) {
+                body.classList.remove('dark-mode');
+                if (themeIcon) {
+                    themeIcon.classList.remove('fa-sun');
+                    themeIcon.classList.add('fa-moon');
+                    themeText.textContent = 'Dark Mode';
+                }
+                localStorage.setItem('theme', 'light');
+            } else {
+                body.classList.add('dark-mode');
+                if (themeIcon) {
+                    themeIcon.classList.remove('fa-moon');
+                    themeIcon.classList.add('fa-sun');
+                    themeText.textContent = 'Light Mode';
+                }
+                localStorage.setItem('theme', 'dark');
+            }
+            
+            // Close dropdown after selection
+            const dropdown = document.querySelector('.dropdown-menu');
+            const bsDropdown = bootstrap.Dropdown.getInstance(document.querySelector('.dropdown-toggle'));
+            if (bsDropdown) {
+                bsDropdown.hide();
+            }
+        }
+        
+        // Chatbot functionality
+        let chatInitialized = false;
+        
+        function toggleChat() {
+            const chatWindow = document.getElementById('chatWindow');
+            if (chatWindow.style.display === 'block' || chatWindow.style.display === 'flex') {
+                chatWindow.style.display = 'none';
+            } else {
+                chatWindow.style.display = 'flex';
+                if (!chatInitialized) {
+                    loadChatHistory();
+                    chatInitialized = true;
+                }
+                document.getElementById('chatInput').focus();
+                updateReportProgress();
+                // Show submit button if in confirmation step
+                setTimeout(showSubmitButton, 500);
+            }
+        }
+        
+        async function loadChatHistory() {
+            try {
+                const response = await fetch('/api/chat/history?limit=10');
+                const data = await response.json();
+                
+                const messagesDiv = document.getElementById('chatMessages');
+                messagesDiv.innerHTML = '';
+                
+                if (data.history && data.history.length > 0) {
+                    data.history.forEach(msg => {
+                        addMessageToChat(msg.user_message, 'user');
+                        addMessageToChat(msg.ai_response, 'ai');
+                    });
+                } else {
+                    // Welcome message
+                    const welcomeMsg = `Hello! 👋 I'm your AI assistant. I can help you report lost/found items, search for items, or answer questions about the system. Try saying "report lost item" or "How do I search?"`;
+                    addMessageToChat(welcomeMsg, 'ai');
+                }
+            } catch (error) {
+                console.error('Error loading chat history:', error);
+                addMessageToChat('Hello! How can I help you today?', 'ai');
+            }
+        }
+        
+        function addMessageToChat(text, sender) {
+            const messagesDiv = document.getElementById('chatMessages');
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `message ${sender}-message`;
+            msgDiv.innerHTML = text.replace(/\n/g, '<br>');
+            messagesDiv.appendChild(msgDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+        
+        async function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            addMessageToChat(message, 'user');
+            input.value = '';
+            
+            // Show typing indicator
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'message ai-message typing-indicator';
+            typingDiv.innerHTML = '<div class="spinner-border spinner-border-sm text-primary me-2" role="status"></div> Thinking...';
+            document.getElementById('chatMessages').appendChild(typingDiv);
+            
+            try {
+                const response = await fetch('/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: message })
+                });
+                
+                const data = await response.json();
+                
+                // Remove typing indicator
+                typingDiv.remove();
+                
+                addMessageToChat(data.response, 'ai');
+                updateReportProgress();
+                
+                // If we're in confirmation step, show submit button
+                const reportStatus = await checkReportStatus();
+                if (reportStatus.in_progress && reportStatus.step === 'confirm') {
+                    showSubmitButton();
+                }
+                
+            } catch (error) {
+                typingDiv.remove();
+                addMessageToChat('Sorry, I encountered an error. Please try again.', 'ai');
+                console.error('Chat error:', error);
+            }
+        }
+        
+        function quickAction(text) {
+            document.getElementById('chatInput').value = text;
+            sendMessage();
+        }
+        
+        function showFileUpload() {
+            document.getElementById('fileUploadSection').style.display = 'block';
+        }
+        
+        function hideFileUpload() {
+            document.getElementById('fileUploadSection').style.display = 'none';
+            document.getElementById('selectedFileName').textContent = 'No file selected';
+            document.getElementById('chatImageUpload').value = '';
+            document.getElementById('uploadStatus').innerHTML = '';
+        }
+        
+        document.getElementById('chatImageUpload')?.addEventListener('change', function(e) {
+            const fileName = e.target.files[0] ? e.target.files[0].name : 'No file selected';
+            document.getElementById('selectedFileName').textContent = fileName;
+            document.getElementById('uploadStatus').innerHTML = '';
+        });
+        
+        async function uploadChatImage() {
+            const fileInput = document.getElementById('chatImageUpload');
+            const file = fileInput.files[0];
+            
+            if (!file) {
+                alert('Please select an image first.');
+                return;
+            }
+            
+            // Validate file type
+            const allowedTypes = ['image/png', 'image/jpeg', 'image/jpg', 'image/gif'];
+            if (!allowedTypes.includes(file.type)) {
+                alert('Invalid file type. Please upload a PNG, JPG, or GIF.');
+                return;
+            }
+            
+            // Validate file size (max 5MB)
+            if (file.size > 5 * 1024 * 1024) {
+                alert('File too large. Maximum size is 5MB.');
+                return;
+            }
+            
+            const uploadBtn = document.getElementById('uploadImageBtn');
+            const uploadStatus = document.getElementById('uploadStatus');
+            uploadBtn.disabled = true;
+            uploadBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Uploading...';
+            uploadStatus.innerHTML = '<span class="text-info"><i class="fas fa-spinner fa-spin"></i> Uploading image...</span>';
+            
+            try {
+                const formData = new FormData();
+                formData.append('image', file);
+                
+                const response = await fetch('/chat/image-upload', { method: 'POST', body: formData });
+                const data = await response.json();
+                
+                if (data.success) {
+                    uploadStatus.innerHTML = '<span class="text-success"><i class="fas fa-check-circle"></i> Upload successful!</span>';
+                    addMessageToChat('📸 **Image uploaded successfully!**', 'user');
+                    
+                    // Add image preview to chat
+                    const imagePreview = document.createElement('img');
+                    imagePreview.src = data.url;
+                    imagePreview.className = 'chat-message-image';
+                    imagePreview.onclick = () => window.open(data.url, '_blank');
+                    document.getElementById('chatMessages').appendChild(imagePreview);
+                    
+                    // Show AI analysis status
+                    const aiStatus = document.getElementById('aiAnalysisStatus');
+                    const aiText = document.getElementById('aiAnalysisText');
+                    aiStatus.style.display = 'block';
+                    aiText.innerHTML = 'AI is analyzing your image for color and brand...';
+                    
+                    // Check report status and trigger AI analysis
+                    const reportStatus = await checkReportStatus();
+                    
+                    if (reportStatus.in_progress) {
+                        if (reportStatus.step === 'awaiting_image' || reportStatus.step === 'image_decision') {
+                            // Update progress bar
+                            const progressBar = document.getElementById('reportProgressBar');
+                            const stepText = document.getElementById('reportStepText');
+                            progressBar.style.width = '60%';
+                            stepText.textContent = 'Reporting item: AI Analysis';
+                            
+                            // Send message to trigger AI analysis
+                            const analysisResponse = await fetch('/chat', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({ message: 'uploaded' })
+                            });
+                            
+                            const analysisData = await analysisResponse.json();
+                            
+                            // Hide AI status
+                            aiStatus.style.display = 'none';
+                            
+                            // Check if AI detected anything
+                            if (analysisData.response.includes('Detected Color:') || analysisData.response.includes('Detected Brand:')) {
+                                // Add analysis results to chat
+                                addMessageToChat(analysisData.response, 'ai');
+                                
+                                // Extract detected values for visual indication
+                                const colorMatch = analysisData.response.match(/Detected Color: (.*?)(?:\n|$)/);
+                                const brandMatch = analysisData.response.match(/Detected Brand: (.*?)(?:\n|$)/);
+                                
+                                if (colorMatch && colorMatch[1] !== 'Not detected') {
+                                    // Show color detection badge
+                                    const colorBadge = document.createElement('div');
+                                    colorBadge.className = 'detection-item';
+                                    colorBadge.innerHTML = `🎨 Color: ${colorMatch[1]}`;
+                                    document.getElementById('chatMessages').appendChild(colorBadge);
+                                }
+                                
+                                if (brandMatch && brandMatch[1] !== 'Not detected') {
+                                    // Show brand detection badge
+                                    const brandBadge = document.createElement('div');
+                                    brandBadge.className = 'detection-item';
+                                    brandBadge.innerHTML = `🏷️ Brand: ${brandMatch[1]}`;
+                                    document.getElementById('chatMessages').appendChild(brandBadge);
+                                }
+                            } else {
+                                addMessageToChat(analysisData.response, 'ai');
+                            }
+                            
+                            // Update progress after analysis
+                            updateReportProgress();
+                        }
+                    }
+                    
+                    hideFileUpload();
+                } else {
+                    uploadStatus.innerHTML = '<span class="text-danger"><i class="fas fa-exclamation-circle"></i> Upload failed: ' + data.error + '</span>';
+                    alert('Upload failed: ' + data.error);
+                }
+            } catch (error) {
+                console.error('Upload error:', error);
+                uploadStatus.innerHTML = '<span class="text-danger"><i class="fas fa-exclamation-circle"></i> Upload failed. Please try again.</span>';
+                alert('Upload failed. Please try again.');
+            } finally {
+                uploadBtn.disabled = false;
+                uploadBtn.innerHTML = '<i class="fas fa-upload"></i> Upload';
+                // Hide AI status after 3 seconds if still showing
+                setTimeout(() => {
+                    document.getElementById('aiAnalysisStatus').style.display = 'none';
+                }, 3000);
+            }
+        }
+        
+        async function checkReportStatus() {
+            try {
+                const response = await fetch('/chat/report/status');
+                return await response.json();
+            } catch (error) {
+                console.error('Error checking report status:', error);
+                return { in_progress: false };
+            }
+        }
+        
+        async function updateReportProgress() {
+            try {
+                const response = await fetch('/chat/report/status');
+                const reportStatus = await response.json();
+                
+                const progressDiv = document.getElementById('reportProgress');
+                const progressBar = document.getElementById('reportProgressBar');
+                const stepText = document.getElementById('reportStepText');
+                const progressPercent = document.getElementById('reportProgressPercent');
+                
+                if (reportStatus.in_progress) {
+                    progressDiv.style.display = 'block';
+                    
+                    // Define steps in order
+                    const steps = ['title', 'description', 'image_decision', 'awaiting_image', 'analyzing', 'color', 'brand', 'location', 'date', 'confirm'];
+                    const stepIndex = steps.indexOf(reportStatus.step);
+                    
+                    // Calculate progress percentage
+                    let progressPercentValue = 0;
+                    if (stepIndex >= 0) {
+                        progressPercentValue = Math.round(((stepIndex + 1) / steps.length) * 100);
+                    } else {
+                        progressPercentValue = 50; // Default if step not found
+                    }
+                    
+                    progressBar.style.width = `${progressPercentValue}%`;
+                    progressPercent.textContent = `${progressPercentValue}%`;
+                    
+                    // Format step display name
+                    let stepDisplay = reportStatus.step;
+                    const stepDisplayMap = {
+                        'title': 'Title',
+                        'description': 'Description',
+                        'image_decision': 'Image Upload',
+                        'awaiting_image': 'Waiting for Image',
+                        'analyzing': 'AI Analysis',
+                        'color': 'Color',
+                        'brand': 'Brand',
+                        'location': 'Location',
+                        'date': 'Date',
+                        'confirm': 'Confirmation'
+                    };
+                    
+                    stepDisplay = stepDisplayMap[reportStatus.step] || reportStatus.step.charAt(0).toUpperCase() + reportStatus.step.slice(1);
+                    
+                    // Add helpful follow-up instructions based on current step
+                    let followUpInstruction = '';
+                    switch(reportStatus.step) {
+                        case 'image_decision':
+                            followUpInstruction = '📸 Click the paperclip icon to upload an image, or type "skip" to continue without image';
+                            break;
+                        case 'awaiting_image':
+                            followUpInstruction = '⏳ Waiting for you to upload an image...';
+                            break;
+                        case 'analyzing':
+                            followUpInstruction = '🔍 AI is analyzing your image. This will take a few seconds...';
+                            break;
+                        case 'color':
+                            followUpInstruction = '🎨 Type the color or press Enter to use AI-detected color';
+                            break;
+                        case 'brand':
+                            followUpInstruction = '🏷️ Type the brand or "unknown"';
+                            break;
+                        case 'confirm':
+                            followUpInstruction = '✓ Click the Submit button below or type edit commands';
+                            break;
+                        default:
+                            followUpInstruction = '💬 Please respond to the question above';
+                    }
+                    
+                    stepText.innerHTML = `Reporting ${reportStatus.item_type} item: <strong>${stepDisplay}</strong><br><small class="text-muted">${followUpInstruction}</small>`;
+                    
+                    // Show submit button if in confirm step
+                    if (reportStatus.step === 'confirm') {
+                        showSubmitButton();
+                        
+                        // Add edit command buttons
+                        addEditCommandButtons();
+                    }
+                } else {
+                    progressDiv.style.display = 'none';
+                    // Remove submit button
+                    const existingSubmit = document.getElementById('submitReportBtn');
+                    if (existingSubmit) existingSubmit.remove();
+                    document.querySelector('.btn-primary').disabled = false;
+                    
+                    // Remove edit command buttons if any
+                    const editCommands = document.getElementById('editCommandsContainer');
+                    if (editCommands) editCommands.remove();
+                }
+            } catch (error) {
+                console.error('Error checking report status:', error);
+            }
+        }
+        
+        // Function to show submit button during confirmation
+        function showSubmitButton() {
+            const chatInput = document.getElementById('chatInput');
+            const sendButton = document.querySelector('.btn-primary');
+            
+            // Check if we're in confirmation step
+            checkReportStatus().then(status => {
+                if (status.in_progress && status.step === 'confirm') {
+                    // Add submit button next to send button
+                    const buttonContainer = document.querySelector('.input-group');
+                    
+                    // Remove existing submit button if any
+                    const existingSubmit = document.getElementById('submitReportBtn');
+                    if (existingSubmit) existingSubmit.remove();
+                    
+                    const submitButton = document.createElement('button');
+                    submitButton.id = 'submitReportBtn';
+                    submitButton.className = 'btn btn-success ms-1';
+                    submitButton.innerHTML = '<i class="fas fa-check"></i> Submit';
+                    submitButton.onclick = submitReport;
+                    
+                    buttonContainer.appendChild(submitButton);
+                    
+                    // Disable send button during confirmation
+                    sendButton.disabled = true;
+                    chatInput.placeholder = 'Type edit commands or click Submit...';
+                } else {
+                    // Remove submit button if not in confirmation
+                    const existingSubmit = document.getElementById('submitReportBtn');
+                    if (existingSubmit) existingSubmit.remove();
+                    
+                    sendButton.disabled = false;
+                    chatInput.placeholder = 'Type your message...';
+                }
+            });
+        }
+        
+        // Function to add edit command buttons during confirmation
+        function addEditCommandButtons() {
+            // Remove existing container if any
+            const existingContainer = document.getElementById('editCommandsContainer');
+            if (existingContainer) existingContainer.remove();
+            
+            const editFields = ['title', 'description', 'color', 'brand', 'location', 'date', 'category'];
+            
+            const container = document.createElement('div');
+            container.id = 'editCommandsContainer';
+            container.className = 'mt-2 p-2 bg-light rounded';
+            container.innerHTML = '<small class="text-muted">✏️ Edit fields:</small><div class="d-flex flex-wrap gap-1 mt-1"></div>';
+            
+            const buttonContainer = container.querySelector('div');
+            
+            editFields.forEach(field => {
+                const btn = document.createElement('button');
+                btn.className = 'edit-command-btn';
+                btn.innerHTML = field;
+                btn.onclick = () => quickAction(`edit ${field}`);
+                buttonContainer.appendChild(btn);
+            });
+            
+            // Add upload image button
+            const uploadBtn = document.createElement('button');
+            uploadBtn.className = 'edit-command-btn';
+            uploadBtn.innerHTML = '📸 upload image';
+            uploadBtn.onclick = () => quickAction('upload image');
+            buttonContainer.appendChild(uploadBtn);
+            
+            // Add to chat input area
+            const quickActions = document.querySelector('.mt-2:last-child');
+            if (quickActions) {
+                quickActions.appendChild(container);
+            }
+        }
+        
+        // Function to submit report via button
+        async function submitReport() {
+            const submitBtn = document.getElementById('submitReportBtn');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
+            
+            try {
+                // Send a special message to trigger submission
+                const response = await fetch('/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: 'yes' })
+                });
+                
+                const data = await response.json();
+                
+                // Remove submit button
+                const existingSubmit = document.getElementById('submitReportBtn');
+                if (existingSubmit) existingSubmit.remove();
+                
+                // Remove edit commands
+                const editCommands = document.getElementById('editCommandsContainer');
+                if (editCommands) editCommands.remove();
+                
+                // Enable send button
+                document.querySelector('.btn-primary').disabled = false;
+                
+                addMessageToChat(data.response, 'ai');
+                updateReportProgress();
+                
+            } catch (error) {
+                console.error('Submit error:', error);
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fas fa-check"></i> Submit';
+                alert('Failed to submit report. Please try again.');
+            }
+        }
+        
+        async function cancelReport() {
+            if (confirm('Cancel current report? This will discard all progress.')) {
+                try {
+                    const response = await fetch('/chat/report/cancel', { method: 'POST' });
+                    const data = await response.json();
+                    if (data.success) {
+                        addMessageToChat('Report cancelled. How can I help you?', 'ai');
+                        updateReportProgress();
+                        
+                        // Remove submit button and edit commands
+                        const existingSubmit = document.getElementById('submitReportBtn');
+                        if (existingSubmit) existingSubmit.remove();
+                        
+                        const editCommands = document.getElementById('editCommandsContainer');
+                        if (editCommands) editCommands.remove();
+                        
+                        document.querySelector('.btn-primary').disabled = false;
+                    }
+                } catch (error) {
+                    console.error('Error cancelling report:', error);
+                }
+            }
+        }
+        
+        async function clearChatHistory() {
+            if (confirm('Clear all chat history? This cannot be undone.')) {
+                try {
+                    await fetch('/api/chat/clear', { method: 'POST' });
+                    document.getElementById('chatMessages').innerHTML = '';
+                    chatInitialized = false;
+                    toggleChat();
+                } catch (error) {
+                    console.error('Error clearing chat:', error);
+                }
+            }
+        }
+        
+        async function showChatHistory() {
+            try {
+                const response = await fetch('/api/chat/history?limit=50');
+                const data = await response.json();
+                
+                if (data.history && data.history.length > 0) {
+                    let html = '<div class="list-group">';
+                    data.history.forEach(msg => {
+                        html += `
+                            <div class="list-group-item bg-transparent border-secondary">
+                                <small class="text-muted">${msg.time}</small>
+                                <div class="mt-1"><strong>You:</strong> ${msg.user_message}</div>
+                                <div class="mt-1"><strong>AI:</strong> ${msg.ai_response}</div>
+                            </div>
+                        `;
+                    });
+                    html += '</div>';
+                    
+                    const modalHtml = `
+                        <div class="modal fade" id="historyModal" tabindex="-1">
+                            <div class="modal-dialog modal-lg">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title">Chat History</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                    </div>
+                                    <div class="modal-body" style="max-height: 60vh; overflow-y: auto;">
+                                        ${html}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    
+                    // Remove existing modal if any
+                    const existingModal = document.getElementById('historyModal');
+                    if (existingModal) existingModal.remove();
+                    
+                    document.body.insertAdjacentHTML('beforeend', modalHtml);
+                    new bootstrap.Modal(document.getElementById('historyModal')).show();
+                } else {
+                    alert('No chat history found.');
+                }
+            } catch (error) {
+                console.error('Error fetching history:', error);
+            }
+        }
+        
+        function showQuickHelp() {
+            const helpText = `**Quick Help Guide**
+
+**To Report Items:**
+• Say "report lost item" or "report found item"
+• I'll guide you step-by-step
+
+**Common Commands:**
+• "search items" - Learn how to search
+• "claim item" - How to claim items
+• "notifications" - About alerts
+• "premium" - Premium features
+
+**Edit Commands (during confirmation):**
+• "edit title" - Change title
+• "edit description" - Change description
+• "edit color" - Change color
+• "edit brand" - Change brand
+• "edit location" - Change location
+• "edit date" - Change date
+• "edit category" - Change category
+• "upload image" - Add/change image
+
+**Examples:**
+• "I lost my black wallet"
+• "How do I report a found phone?"
+• "Search for laptop in library"`;
+            
+            addMessageToChat(helpText, 'ai');
+        }
+        
+        // Auto-dismiss alerts
+        setTimeout(() => {
+            document.querySelectorAll('.alert').forEach(alert => {
+                const bsAlert = new bootstrap.Alert(alert);
+                bsAlert.close();
+            });
+        }, 5000);
+        
+        // Toggle password visibility
+        function togglePassword(inputId) {
+            const input = document.getElementById(inputId);
+            const type = input.type === 'password' ? 'text' : 'password';
+            input.type = type;
+            
+            const eyeIcon = input.parentElement.querySelector('button i');
+            if (eyeIcon) {
+                eyeIcon.className = type === 'text' ? 'fas fa-eye-slash' : 'fas fa-eye';
+            }
+        }
+        
+        // Image preview
+        function previewImage(input, previewId) {
+            const preview = document.getElementById(previewId);
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.innerHTML = `<img src="${e.target.result}" class="img-fluid rounded" style="max-height: 200px;">`;
+                };
+                reader.readAsDataURL(input.files[0]);
+            } else {
+                preview.innerHTML = '';
+            }
+        }
+        
+        // Auto-refresh notification count
+        setInterval(() => {
+            if (document.visibilityState === 'visible' && {{ session.get('user_id')|tojson|safe }}) {
+                fetch('/api/notifications/count')
+                    .then(response => response.json())
+                    .then(data => {
+                        const badge = document.querySelector('.notification-badge');
+                        if (data.count > 0) {
+                            if (badge) {
+                                badge.textContent = data.count;
+                            } else {
+                                const bell = document.querySelector('.fa-bell').parentElement;
+                                const newBadge = document.createElement('span');
+                                newBadge.className = 'badge bg-danger notification-badge';
+                                newBadge.textContent = data.count;
+                                bell.appendChild(newBadge);
+                            }
+                        } else if (badge) {
+                            badge.remove();
+                        }
+                    });
+            }
+        }, 30000);
+        
+        // Check report status every 2 seconds
+        setInterval(updateReportProgress, 2000);
+    </script>
+    
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
